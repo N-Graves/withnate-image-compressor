@@ -7,6 +7,25 @@ claim here rather than a marketing one, and `scripts/smoke.mjs` is what proves i
 Built for [withnate.co.uk](https://withnate.co.uk) as a drop-in artefact: one IIFE, one stylesheet,
 and a demo page you can drive locally.
 
+## Try it
+
+The live version runs at [withnate.co.uk/tools/image-compressor](https://withnate.co.uk/tools/image-compressor/). Nothing is uploaded: the file stays in your browser.
+
+## Run it locally
+
+Needs Node.js 20 or newer and git.
+
+```bash
+git clone https://github.com/N-Graves/withnate-image-compressor.git
+cd withnate-image-compressor
+npm ci
+npm run demo
+```
+
+Then open http://localhost:4178/demo/ . The demo page is `demo/index.html`, served with the freshly built files from `dist/`.
+
+To use it on your own site, run `npm run build`, copy the contents of `dist/` to your site, and add the markup described under Integration below.
+
 ## The one that makes it different: it admits when it made things worse
 
 A JPEG out of a phone has already been compressed once. Re-encoding it a second time cannot recover
@@ -132,6 +151,16 @@ every browser the site supports since 2017, so no real page could hit it.
 Bundle: **30,989 bytes** of JavaScript and **3,293 bytes** of CSS, both well inside the smoke test's
 ceilings.
 
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Build into `dist/` |
+| `npm run test` | Run the tests |
+| `npm run lint` | Type-check (`tsc --noEmit`) |
+| `npm run smoke` | Build, then run the smoke check against the built output |
+| `npm run demo` | Build, then serve the demo page locally |
+
 ## Testing
 
 **35 tests**, all passing, all against `src/plan.ts` — every decision the tool makes is a pure
@@ -161,6 +190,10 @@ artefact rather than loaded beside it, so the site has one file to place and no 
 
 `formatBytes` landed in core 0.5.0 for this tool specifically, rather than being copied in here —
 `withnate-raster-to-svg` still carries its own and should adopt the shared one in its own PR.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem or send a change, and [SECURITY.md](SECURITY.md) for reporting a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
