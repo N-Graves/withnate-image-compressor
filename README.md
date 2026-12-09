@@ -1,5 +1,7 @@
 # withnate-image-compressor
 
+[![CI](https://github.com/N-Graves/withnate-image-compressor/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/withnate-image-compressor/actions/workflows/ci.yml)
+
 Drag a photo in, it shrinks, you download the result. It runs entirely in the browser — no upload,
 no network requests, no storage of any kind. "Your image never leaves your device" is a provable
 claim here rather than a marketing one, and `scripts/smoke.mjs` is what proves it.
